@@ -1,5 +1,4 @@
-﻿using IceTea.Atom.Contracts;
-using IceTea.Atom.Extensions;
+using IceTea.Wpf.Atom.Utils;
 using IceTea.Wpf.Core.Demo.ViewModels.Controls;
 using IceTea.Wpf.Core.Demo.Views.Controls;
 using IceTea.Wpf.Core.Demo.Views.Controls.Buttons;
@@ -18,43 +17,6 @@ namespace IceTea.Wpf.Core.Demo
     /// </summary>
     public partial class App : PrismApplication
     {
-        private IEnumerable<string> GetMessageList(Exception exception)
-        {
-            var list = new List<string>
-            {
-                exception.Message
-            };
-
-            while ((exception = exception.InnerException) != null)
-            {
-                list.Add(exception.Message);
-
-                if (!exception.StackTrace.IsNullOrBlank())
-                {
-                    list.Add(exception.StackTrace);
-                }
-            }
-
-            return list;
-        }
-
-        private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
-        {
-            var list = this.GetMessageList(e.ExceptionObject as Exception);
-
-            var message = $"Domain出现异常:{AppStatics.NewLineChars}" + AppStatics.NewLineChars.Join(list);
-            MessageBox.Show(message);
-        }
-
-        private void Current_DispatcherUnhandledException(object sender,
-            System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
-        {
-            var list = this.GetMessageList(e.Exception);
-
-            var message = $"App出现异常:{AppStatics.NewLineChars}" + AppStatics.NewLineChars.Join(list);
-            MessageBox.Show(message);
-        }
-
         protected override Window CreateShell()
         {
             return Container.Resolve<MainWindow>();
@@ -62,8 +24,7 @@ namespace IceTea.Wpf.Core.Demo
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
-            App.Current.DispatcherUnhandledException += Current_DispatcherUnhandledException;
-            AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+            WpfAtomUtils.AddGlobalExceptionHandler();
 
             ViewModelLocationProvider.Register<MainWindow, ControlsDemoViewModel>();
 
@@ -92,6 +53,8 @@ namespace IceTea.Wpf.Core.Demo
             containerRegistry.RegisterForNavigation<VirtualizingPanels>();
 
             containerRegistry.RegisterForNavigation<Pickers>();
+
+            containerRegistry.RegisterForNavigation<WaitLoadsView>();
         }
     }
 

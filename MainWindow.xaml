@@ -1,4 +1,4 @@
-﻿<Window
+<Window
     x:Class="IceTea.Wpf.Core.Demo.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -9,9 +9,8 @@
     MinHeight="640"
     prism:ViewModelLocator.AutoWireViewModel="True"
     Background="Gray"
-    MyAttachProperty.IsMinimalScreen="True"
     MyAttachProperty.IsResizeAdorner="False"
-    Style="{StaticResource Window_WithoutTitleBar}">
+    Style="{StaticResource Window_WithShadow}">
     <DockPanel>
         <WindowTitleBar DockPanel.Dock="Top">
             <WindowTitleBar.RightCollection>

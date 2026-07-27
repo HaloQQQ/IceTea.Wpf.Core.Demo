@@ -1,0 +1,18 @@
+<UserControl
+    x:Class="IceTea.Wpf.Core.Demo.Views.Controls.WaitLoadsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UniformGrid Columns="3">
+        <ArcRotateWaitLoad Width="150" Height="150" />
+
+        <NeedleWaitLoad Width="150" Height="150" />
+
+        <PointHorizonLineWaitLoad Width="150" Height="150" />
+
+        <PointWaitLoad Width="150" Height="150" />
+
+        <SquareFlipWaitLoad Width="150" Height="150" />
+
+        <VerticalLineWaitLoad Width="150" Height="150" />
+    </UniformGrid>
+</UserControl>

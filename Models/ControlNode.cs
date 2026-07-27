@@ -1,4 +1,4 @@
-﻿using IceTea.Atom.Utils;
+﻿using IceTea.Pure.Utils;
 using Prism.Mvvm;
 
 namespace IceTea.Wpf.Core.Demo.Models

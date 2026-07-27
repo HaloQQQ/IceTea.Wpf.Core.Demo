@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.ButtonsView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -65,21 +65,26 @@
                 Style="{StaticResource Slider_Custom}" />
 
             <Slider
+                Orientation="Vertical"
+                Style="{StaticResource Slider_ObviousThumb}"
+                Value="{Binding Value, ElementName=slider}" />
+
+            <Slider
                 BorderBrush="Red"
-                BorderThickness="2"
+                BorderThickness="1"
                 MyAttachProperty.CornerRadius="15,5,15,10"
                 MyAttachProperty.UseCornerRadius="False"
                 Orientation="Horizontal"
-                Value="{Binding Value, Source={x:Reference slider}}" />
+                Value="{Binding Value, ElementName=slider}" />
 
             <ProgressBar
                 BorderBrush="Red"
                 BorderThickness="2"
                 MyAttachProperty.CornerRadius="10,15,5,10"
+                MyAttachProperty.IsCollapsed="False"
                 MyAttachProperty.PlaceHolder="当前进度"
-                MyAttachProperty.UseCornerRadius="True"
                 Orientation="Horizontal"
-                Value="{Binding Value, Source={x:Reference slider}}" />
+                Value="{Binding Value, ElementName=slider}" />
         </StackPanel>
 
         <StackPanel Orientation="Horizontal">
@@ -92,7 +97,7 @@
                 Maximum="100"
                 MyAttachProperty.PlaceHolder="当前进度"
                 Style="{StaticResource ProgressBar_Pie}"
-                Value="{Binding Value, Source={x:Reference slider}}" />
+                Value="{Binding Value, ElementName=slider}" />
 
             <ProgressBar
                 Width="300"
@@ -101,7 +106,7 @@
                 BorderThickness="1"
                 MyAttachProperty.PlaceHolder="当前进度"
                 Style="{StaticResource ProgressBar_Wave}"
-                Value="{Binding Value, Source={x:Reference slider}}" />
+                Value="{Binding Value, ElementName=slider}" />
         </StackPanel>
     </WrapPanel>
 </UserControl>

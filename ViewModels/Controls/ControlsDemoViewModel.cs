@@ -1,15 +1,13 @@
-﻿using IceTea.Wpf.Core.Demo.Models;
+using IceTea.Wpf.Core.Demo.Models;
 using IceTea.Wpf.Core.Demo.Views.Controls;
 using IceTea.Wpf.Core.Demo.Views.Controls.Buttons;
 using IceTea.Wpf.Core.Demo.Views.Controls.TextBoxes;
-using IceTea.Atom.Extensions;
 using Prism.Commands;
 using Prism.Mvvm;
 using Prism.Regions;
 using System.Windows.Input;
-using System.Collections.ObjectModel;
-using System.Windows;
-using IceTea.Wpf.Core.Utils;
+using IceTea.Wpf.Atom.Utils;
+using IceTea.Pure.Extensions;
 
 namespace IceTea.Wpf.Core.Demo.ViewModels.Controls
 {
@@ -102,6 +100,9 @@ namespace IceTea.Wpf.Core.Demo.ViewModels.Controls
                         case "选项卡":
                             uri = nameof(TabControls);
                             break;
+                        case "等待动画":
+                            uri = nameof(WaitLoadsView);
+                            break;
                         default:
                             break;
                     }
@@ -113,10 +114,8 @@ namespace IceTea.Wpf.Core.Demo.ViewModels.Controls
                 }
             });
 
-            this.SwitchThemeCommand = new DelegateCommand(() => CommonCoreUtils.RefreshTheme());
+            this.SwitchThemeCommand = new DelegateCommand(() => WpfAtomUtils.RefreshTheme());
         }
-
-        private Collection<ResourceDictionary> _resourceDictionaries => Application.Current.Resources.MergedDictionaries;
 
         public ICommand SwitchThemeCommand { get; private set; }
 
@@ -204,6 +203,7 @@ namespace IceTea.Wpf.Core.Demo.ViewModels.Controls
 
                 new ControlNode("选中控件").Add(new ControlNode("颜色选择器")).Add(new ControlNode("日期选择器")),
 
+                new ControlNode("等待动画")
             };
 
             Controls = list;
