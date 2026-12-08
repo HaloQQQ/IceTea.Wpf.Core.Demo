@@ -1,7 +1,16 @@
-﻿<UserControl
+<UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.Pickers"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <demo:DemoPage Title="颜色与日期选择" Description="ColorPicker 默认/自定义样式、Calendar 日按钮模板，以及 DatePicker 的图标与圆角配置。">
+    <demo:DemoPage.Snippet>
+        <sys:String xml:space="preserve">&lt;ColorPicker Style="{StaticResource ColorPicker_Custom}"
+                     Background="{DynamicResource Theme.ColorPicker.Background}"/&gt;
+        &lt;DatePicker MyAttachProperty.IconFontText="&amp;#xe662;" MyAttachProperty.CornerRadius="10"/&gt;</sys:String>
+    </demo:DemoPage.Snippet>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition />
@@ -15,9 +24,7 @@
         <ColorPicker
             Grid.Row="0"
             Grid.Column="0"
-            Width="250"
-            Height="300"
-            Background="LightBlue"
+            Background="{DynamicResource Theme.ColorPicker.Background}"
             MyAttachProperty.CornerRadius="10"
             Style="{StaticResource ColorPicker_Custom}" />
 
@@ -39,7 +46,7 @@
         <ColorPicker
             Grid.Row="1"
             Grid.Column="0"
-            Background="LightBlue"
+            Background="{DynamicResource Theme.ColorPicker.Background}"
             MyAttachProperty.CornerRadius="10" />
 
         <DatePicker
@@ -48,7 +55,7 @@
             VerticalAlignment="Top"
             MyAttachProperty.CornerRadius="10"
             MyAttachProperty.DoubleValue="30"
-            MyAttachProperty.IconFontText="&#xe662;"
-            MyAttachProperty.IsReadOnly="True" />
+            MyAttachProperty.IconFontText="&#xe662;" />
     </Grid>
+    </demo:DemoPage>
 </UserControl>

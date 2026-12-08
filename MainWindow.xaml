@@ -5,56 +5,83 @@
     xmlns:j="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:models="clr-namespace:IceTea.Wpf.Core.Demo.Models"
     xmlns:prism="http://prismlibrary.com/"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+    xmlns:views="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    Title="{Binding Title}"
     MinWidth="1200"
     MinHeight="640"
     prism:ViewModelLocator.AutoWireViewModel="True"
-    Background="Gray"
-    MyAttachProperty.IsResizeAdorner="False"
+    MyAttachProperty.IsEnableAttachInputBindingCollection="True"
     Style="{StaticResource Window_WithShadow}">
     <DockPanel>
         <WindowTitleBar DockPanel.Dock="Top">
             <WindowTitleBar.RightCollection>
                 <ElementCollection>
-                    <Button
-                        HorizontalAlignment="Left"
-                        Command="{Binding SwitchThemeCommand}"
-                        Style="{StaticResource Button_Icon_Theme}" />
+                    <Button Style="{StaticResource Button_Icon_Setting}" />
                 </ElementCollection>
             </WindowTitleBar.RightCollection>
         </WindowTitleBar>
 
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="3*" />
-                <ColumnDefinition Width="7*" />
+                <ColumnDefinition Width="260" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <TreeView ItemsSource="{Binding Controls}">
-                <TreeView.Resources>
-                    <HierarchicalDataTemplate DataType="{x:Type models:ControlNode}" ItemsSource="{Binding Items}">
-                        <ContentPresenter Content="{Binding Name}" />
-                    </HierarchicalDataTemplate>
-                </TreeView.Resources>
+            <DockPanel>
+                <TextBlock
+                    Margin="12,12,12,6"
+                    DockPanel.Dock="Top"
+                    FontSize="15"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource Theme.Text.Foreground}"
+                    Text="控件目录" />
+                <TextBox
+                    Margin="12,0,12,8"
+                    DockPanel.Dock="Top"
+                    MyAttachProperty.PlaceHolder="搜索控件…"
+                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                <TreeView ItemsSource="{Binding FilteredControls}">
+                    <TreeView.Resources>
+                        <HierarchicalDataTemplate DataType="{x:Type models:ControlNode}" ItemsSource="{Binding Items}">
+                            <ContentPresenter Content="{Binding Name}" />
+                        </HierarchicalDataTemplate>
+                    </TreeView.Resources>
 
-                <j:Interaction.Triggers>
-                    <j:EventTrigger EventName="SelectedItemChanged">
-                        <prism:InvokeCommandAction Command="{Binding NavigateToCommand}" TriggerParameterPath="NewValue" />
-                    </j:EventTrigger>
-                </j:Interaction.Triggers>
+                    <j:Interaction.Triggers>
+                        <j:EventTrigger EventName="SelectedItemChanged">
+                            <prism:InvokeCommandAction Command="{Binding NavigateToCommand}" TriggerParameterPath="NewValue" />
+                        </j:EventTrigger>
+                    </j:Interaction.Triggers>
 
-                <TreeView.ItemContainerStyle>
-                    <Style BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">
-                        <Setter Property="IsSelected" Value="{Binding IsSelected}" />
+                    <TreeView.ItemContainerStyle>
+                        <Style BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="TreeViewItem">
+                            <Setter Property="IsSelected" Value="{Binding IsSelected}" />
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
 
-                        <Setter Property="MyAttachProperty.IconFontText" Value="&#xe64f;" />
-                        <Setter Property="MyAttachProperty.IconPosition" Value="Left" />
+                            <Setter Property="MyAttachProperty.IconFontText" Value="&#xe64f;" />
+                            <Setter Property="MyAttachProperty.IconPosition" Value="Left" />
 
-                        <Setter Property="ItemsSource" Value="{Binding Items}" />
-                    </Style>
-                </TreeView.ItemContainerStyle>
-            </TreeView>
+                            <Setter Property="ItemsSource" Value="{Binding Items}" />
+                        </Style>
+                    </TreeView.ItemContainerStyle>
+                </TreeView>
+            </DockPanel>
 
             <ContentControl Grid.Column="1" prism:RegionManager.RegionName="ContentRegion" />
+
+            <views:SettingsView Grid.ColumnSpan="2" />
+
+            <GlobalMessageToast
+                Grid.ColumnSpan="2"
+                Margin="0,8,0,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Top"
+                Panel.ZIndex="1000" />
+
+            <DialogMessagePopup Grid.ColumnSpan="2" />
+
+            <TrayIcon IsHideToTray="True" TipText="{Binding Title}" />
         </Grid>
     </DockPanel>
 </Window>

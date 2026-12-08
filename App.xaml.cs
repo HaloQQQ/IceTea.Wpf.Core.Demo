@@ -1,3 +1,5 @@
+using IceTea.Pure.Businesses.HotKey.Global;
+using IceTea.Wpf.Atom.Businesses.HotKey.App;
 using IceTea.Wpf.Atom.Utils;
 using IceTea.Wpf.Core.Demo.ViewModels.Controls;
 using IceTea.Wpf.Core.Demo.Views.Controls;
@@ -6,6 +8,7 @@ using IceTea.Wpf.Core.Demo.Views.Controls.TextBoxes;
 using Prism.DryIoc;
 using Prism.Ioc;
 using Prism.Mvvm;
+using Prism.Regions;
 using System.Windows;
 
 namespace IceTea.Wpf.Core.Demo
@@ -22,19 +25,33 @@ namespace IceTea.Wpf.Core.Demo
             return Container.Resolve<MainWindow>();
         }
 
+        protected override void OnInitialized()
+        {
+            // 启动就先摆一页（"单击按钮"），免得 Demo 开着空窗口；其余页面照旧由左侧树导航
+            Container.Resolve<IRegionManager>().RegisterViewWithRegion("ContentRegion", typeof(ButtonsView));
+
+            base.OnInitialized();
+        }
+
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
             WpfAtomUtils.AddGlobalExceptionHandler();
+
+            this.RegisterServices(containerRegistry);
 
             ViewModelLocationProvider.Register<MainWindow, ControlsDemoViewModel>();
 
             this.RegisterNavigation(containerRegistry);
         }
 
+        private void RegisterServices(IContainerRegistry containerRegistry)
+        {
+            containerRegistry.RegisterSingleton<IGlobalHotKeyManager>(() => new GlobalHotKeyManager());
+            containerRegistry.RegisterSingleton<IAppHotKeyManager, AppHotKeyManager>();
+        }
+
         private void RegisterNavigation(IContainerRegistry containerRegistry)
         {
-            containerRegistry.RegisterForNavigation<ControlsDemoView>();
-
             containerRegistry.RegisterForNavigation<ButtonsView>();
             containerRegistry.RegisterForNavigation<ToggleButtonsView>();
             containerRegistry.RegisterForNavigation<IconFontView>();
@@ -55,6 +72,8 @@ namespace IceTea.Wpf.Core.Demo
             containerRegistry.RegisterForNavigation<Pickers>();
 
             containerRegistry.RegisterForNavigation<WaitLoadsView>();
+
+            containerRegistry.RegisterForNavigation<NewControlsView>();
         }
     }
 

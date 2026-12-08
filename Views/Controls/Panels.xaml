@@ -1,7 +1,17 @@
-﻿<UserControl
+<UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.Panels"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <demo:DemoPage Title="布局面板" Description="Grid / UniformGrid / StackPanel / WrapPanel / DockPanel / Canvas / Border / ScrollViewer 的实际占位效果。">
+    <demo:DemoPage.Snippet>
+        <sys:String xml:space="preserve">&lt;UniformGrid Columns="3" Rows="3"&gt;
+            &lt;Grid Background="Purple"/&gt;
+            &lt;StackPanel Background="Red"/&gt;
+        &lt;/UniformGrid&gt;</sys:String>
+    </demo:DemoPage.Snippet>
+
     <UniformGrid Columns="3" Rows="3">
         <Grid Background="Purple">
             <TextBlock Text="Grid" />
@@ -43,4 +53,5 @@
             </Border>
         </ScrollViewer>
     </UniformGrid>
+    </demo:DemoPage>
 </UserControl>

@@ -1,152 +1,191 @@
+using IceTea.Pure.Businesses.Event;
+using IceTea.Pure.Businesses.HotKey.Global;
+using IceTea.Wpf.Atom.Businesses.AppMessage;
+using IceTea.Wpf.Atom.Businesses.HotKey.App;
+using IceTea.Wpf.Atom.Contracts.MyEvents;
+using IceTea.Wpf.Atom.ViewModels;
+using IceTea.Wpf.Core.CustomControls;
 using IceTea.Wpf.Core.Demo.Models;
 using IceTea.Wpf.Core.Demo.Views.Controls;
 using IceTea.Wpf.Core.Demo.Views.Controls.Buttons;
 using IceTea.Wpf.Core.Demo.Views.Controls.TextBoxes;
 using Prism.Commands;
-using Prism.Mvvm;
 using Prism.Regions;
+using System.Windows;
 using System.Windows.Input;
-using IceTea.Wpf.Atom.Utils;
-using IceTea.Pure.Extensions;
 
 namespace IceTea.Wpf.Core.Demo.ViewModels.Controls
 {
-#pragma warning disable CS8618 // 在退出构造函数时，不可为 null 的字段必须包含非 null 值。请考虑添加 "required" 修饰符或声明为可为 null。
-    internal class ControlsDemoViewModel : BindableBase
+#pragma warning disable CS8618 // 在退出构造函数时，不可为 null 的字段必须包含非 null 值。
+    internal class ControlsDemoViewModel : IceTeaViewModelBase
     {
-        public ControlsDemoViewModel(IRegionManager regionManager)
+        private static readonly Dictionary<string, string> PageMap = new()
         {
+            ["按钮"] = nameof(ButtonsView),
+            ["切换按钮"] = nameof(ToggleButtonsView),
+            ["图标字体"] = nameof(IconFontView),
+            ["单行文本"] = nameof(TextBox),
+            ["多行文本"] = nameof(RichTextBox),
+            ["密码框"] = nameof(PasswordBox),
+            ["布局面板"] = nameof(Panels),
+            ["虚拟化面板"] = nameof(VirtualizingPanels),
+            ["选择器"] = nameof(Selectors),
+            ["选项卡"] = nameof(TabControls),
+            ["集合控件"] = nameof(ItemsControls),
+            ["颜色与日期"] = nameof(Pickers),
+            ["等待动画"] = nameof(WaitLoadsView),
+            ["新控件"] = nameof(NewControlsView),
+        };
+
+        public ControlsDemoViewModel(IRegionManager regionManager, IGlobalHotKeyManager globalHotKeys, IAppHotKeyManager appHotKeys)
+            : base(appHotKeys)
+        {
+            this.Title = "样式库Demo";
             InitTreeViewData();
-
+            SelectDefaultPage();
             InitMenuData();
-
             InitDataGrid();
+            InitCommands(regionManager);
+            InitEvents();
 
-            InitComamnds(regionManager);
+            this.GlobalHotKeyManager = globalHotKeys;
+            this.AppHotKeyManager = appHotKeys;
         }
 
-        private void InitComamnds(IRegionManager regionManager)
+        public IGlobalHotKeyManager GlobalHotKeyManager { get; }
+        public IAppHotKeyManager AppHotKeyManager { get; }
+
+        private void InitEvents()
+        {
+            CustomEventManager.Current.GetEvent<OpenSettingEvent>().Execute += OnOpenSettingEvent;
+        }
+
+        private void OnOpenSettingEvent() => this.IsEditingSetting = !this.IsEditingSetting;
+
+        protected override void DisposeCore()
+        {
+            CustomEventManager.Current.GetEvent<OpenSettingEvent>().Execute -= OnOpenSettingEvent;
+
+            base.DisposeCore();
+        }
+
+        private void SelectDefaultPage()
+        {
+            var group = Controls.First(n => n.Name == "基础控件");
+            group.IsExpanded = true;
+            group.Items.First(n => n.Name == "按钮").IsSelected = true;
+        }
+
+        private void InitCommands(IRegionManager regionManager)
         {
             NavigateToCommand = new DelegateCommand<object>(param =>
             {
-                if (param is ControlNode node && node.Items.Count == 0)
+                if (param is ControlNode node && node.Items.Count == 0
+                    && PageMap.TryGetValue(node.Name, out var view))
                 {
-                    var uri = node.Name;
-
-                    if ("选择器控件".EqualsIgnoreCase(node.ParentName))
-                    {
-                        uri = nameof(Selectors);
-                    }
-                    else if ("集合控件".EqualsIgnoreCase(node.ParentName))
-                    {
-                        uri = nameof(ItemsControls);
-                    }
-                    else if ("选中控件".EqualsIgnoreCase(node.ParentName))
-                    {
-                        uri = nameof(Pickers);
-                    }
-                    else if ("虚拟化面板".EqualsIgnoreCase(node.ParentName))
-                    {
-                        uri = nameof(VirtualizingPanels);
-                    }
-                    else if (Controls.First(n => n.Name == "面板").Items.SelectMany(n =>
-                    {
-                        var list = new List<string>();
-
-                        GetNames(list, n);
-
-                        return list;
-
-                        void GetNames(IList<string> names, ControlNode _node)
-                        {
-                            if (_node.Items.Count == 0)
-                            {
-                                names.Add(_node.Name);
-                                return;
-                            }
-
-                            foreach (var item in _node.Items)
-                            {
-                                GetNames(names, item);
-                            }
-                        }
-
-                    }).Contains(node.Name))
-                    {
-                        uri = nameof(Panels);
-                    }
-
-                    switch (node.Name)
-                    {
-                        case "单击按钮":
-                            uri = nameof(ButtonsView);
-                            break;
-                        case "双击按钮":
-                            uri = nameof(ToggleButtonsView);
-                            break;
-                        case "IconFton图标":
-                            uri = nameof(IconFontView);
-                            break;
-
-                        case "单行文本":
-                            uri = nameof(TextBox);
-                            break;
-                        case "多行文本":
-                            uri = nameof(RichTextBox);
-                            break;
-                        case "密码框":
-                            uri = nameof(PasswordBox);
-                            break;
-                        case "选项卡":
-                            uri = nameof(TabControls);
-                            break;
-                        case "等待动画":
-                            uri = nameof(WaitLoadsView);
-                            break;
-                        default:
-                            break;
-                    }
-
-                    regionManager.RequestNavigate("ContentRegion", uri, nr => { }, new NavigationParameters()
-                    {
-                        { "Key", "Value" }
-                    });
+                    regionManager.RequestNavigate("ContentRegion", view);
                 }
             });
 
-            this.SwitchThemeCommand = new DelegateCommand(() => WpfAtomUtils.RefreshTheme());
+            OpenPickColorCommand = new DelegateCommand(() =>
+            {
+                var window = new PickColorWindow { Owner = Application.Current.MainWindow };
+                window.Show();
+            });
+
+            ShowInfoMessageCommand = new DelegateCommand(() =>
+            {
+                AppMessage.Show("这是一条普通提示", AppMessageType.Info);
+                AppMessage.ShowModal("这是一条普通提示", AppMessageType.Info);
+            });
+            ShowSuccessMessageCommand = new DelegateCommand(() =>
+            {
+                AppMessage.Show("这是一条成功提示", AppMessageType.Success);
+                AppMessage.ShowModal("这是一条成功提示", AppMessageType.Success);
+            });
+            ShowWarningMessageCommand = new DelegateCommand(() =>
+            {
+                AppMessage.Show("这是一条警告提示", AppMessageType.Warning);
+                AppMessage.ShowModal("这是一条警告提示", AppMessageType.Warning);
+            });
+            ShowErrorMessageCommand = new DelegateCommand(() =>
+            {
+                AppMessage.Show("这是一条错误提示", AppMessageType.Error);
+                AppMessage.ShowModal("这是一条错误提示", AppMessageType.Error);
+            });
         }
 
-        public ICommand SwitchThemeCommand { get; private set; }
+        public ICommand NavigateToCommand { get; private set; }
+        public ICommand OpenPickColorCommand { get; private set; }
+        public ICommand ShowInfoMessageCommand { get; private set; }
+        public ICommand ShowSuccessMessageCommand { get; private set; }
+        public ICommand ShowWarningMessageCommand { get; private set; }
+        public ICommand ShowErrorMessageCommand { get; private set; }
+
+        private bool _isEditingSetting;
+        public bool IsEditingSetting
+        {
+            get => _isEditingSetting;
+            private set => SetProperty<bool>(ref _isEditingSetting, value);
+        }
+
+        private string _searchText = string.Empty;
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (SetProperty(ref _searchText, value))
+                {
+                    RaisePropertyChanged(nameof(FilteredControls));
+                }
+            }
+        }
+
+        public IEnumerable<ControlNode> FilteredControls
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(SearchText))
+                {
+                    return Controls;
+                }
+
+                var result = new List<ControlNode>();
+
+                void Visit(IEnumerable<ControlNode> nodes)
+                {
+                    foreach (var node in nodes)
+                    {
+                        if (node.Items.Count == 0)
+                        {
+                            if (node.Name.ToLower().Contains(SearchText.ToLower()))
+                            {
+                                result.Add(new ControlNode(node.Name));
+                            }
+                            continue;
+                        }
+
+                        Visit(node.Items);
+                    }
+                }
+
+                Visit(Controls);
+                return result;
+            }
+        }
 
         public IEnumerable<DataItem> Datas { get; private set; }
-
         public IEnumerable<ControlNode> Controls { get; private set; }
-
         public IEnumerable<MenuNode> Menus { get; private set; }
 
         private void InitDataGrid()
         {
             this.Datas = new List<DataItem>()
             {
-                new DataItem()
-                {
-                    IsSelected = true,
-                    Name ="A",
-                    Address ="北京"
-                },
-                new DataItem()
-                {
-                    IsSelected = false,
-                    Name ="B",
-                    Address ="上海"
-                },
-                new DataItem()
-                {
-                    IsSelected = true,
-                    Name ="C",
-                    Address ="广州"
-                }
+                new DataItem() { IsSelected = true, Name = "A", Address = "北京" },
+                new DataItem() { IsSelected = false, Name = "B", Address = "上海" },
+                new DataItem() { IsSelected = true, Name = "C", Address = "广州" }
             };
         }
 
@@ -171,44 +210,30 @@ namespace IceTea.Wpf.Core.Demo.ViewModels.Controls
         {
             var list = new List<ControlNode>()
             {
-                new ControlNode("按钮").Add(new ControlNode("单击按钮")).Add(new ControlNode("双击按钮")).Add(new ControlNode("IconFton图标")),
+                new ControlNode("基础控件")
+                    .Add(new ControlNode("按钮"))
+                    .Add(new ControlNode("切换按钮"))
+                    .Add(new ControlNode("图标字体"))
+                    .Add(new ControlNode("单行文本"))
+                    .Add(new ControlNode("多行文本"))
+                    .Add(new ControlNode("密码框")),
 
-                new ControlNode("文本框").Add(new ControlNode("单行文本")).Add(new ControlNode("多行文本")).Add(new ControlNode("密码框")),
+                new ControlNode("布局容器")
+                    .Add(new ControlNode("布局面板"))
+                    .Add(new ControlNode("虚拟化面板")),
 
-                new ControlNode("面板")
-                        .Add(
-                                new ControlNode("网格面板")
-                                    .Add(new ControlNode("不平均网格")).Add(new ControlNode("平均网格"))
-                            )
-                        .Add(
-                                new ControlNode("平铺面板")
-                                    .Add(new ControlNode("堆叠面板")).Add(new ControlNode("折叠面板")).Add(new ControlNode("停靠面板"))
-                            )
-                        .Add(new ControlNode("画布"))
-                        .Add(
-                                new ControlNode("虚拟化面板")
-                                    .Add(new ControlNode("垂直堆叠虚拟化面板"))
-                                    .Add(new ControlNode("垂直折叠虚拟化面板"))
-                                    .Add(new ControlNode("垂直平均网格虚拟化面板"))
-                                    .Add(new ControlNode("水平堆叠虚拟化面板"))
-                                    .Add(new ControlNode("水平折叠虚拟化面板"))
-                                    .Add(new ControlNode("水平平均网格虚拟化面板"))
-                            )
-                        .Add(new ControlNode("边框"))
-                        .Add(new ControlNode("滚动视图")),
+                new ControlNode("选择与集合")
+                    .Add(new ControlNode("选择器"))
+                    .Add(new ControlNode("选项卡"))
+                    .Add(new ControlNode("集合控件"))
+                    .Add(new ControlNode("颜色与日期")),
 
-                new ControlNode("选择器控件").Add(new ControlNode("选项卡")).Add(new ControlNode("下拉框")).Add(new ControlNode("表格")).Add(new ControlNode("列表")),
-
-                new ControlNode("集合控件").Add(new ControlNode("菜单")).Add(new ControlNode("上下文菜单")).Add(new ControlNode("树形列表")),
-
-                new ControlNode("选中控件").Add(new ControlNode("颜色选择器")).Add(new ControlNode("日期选择器")),
-
-                new ControlNode("等待动画")
+                new ControlNode("反馈与动画")
+                    .Add(new ControlNode("等待动画"))
+                    .Add(new ControlNode("新控件")),
             };
 
             Controls = list;
         }
-
-        public ICommand NavigateToCommand { get; private set; }
     }
 }

@@ -1,7 +1,16 @@
-﻿<UserControl
+<UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.ToggleButtonsView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <demo:DemoPage Title="切换按钮与开关" Description="ToggleButton 的选中态由 MyAttachProperty.SelectedForeground 控制；CheckBox 内置 Switch / CheckMark 两种样式。">
+    <demo:DemoPage.Snippet>
+        <sys:String xml:space="preserve">&lt;ToggleButton Style="{StaticResource ToggleButton_Icon_Fill}"/&gt;
+        &lt;CheckBox Content="Switch" Style="{StaticResource CheckBox_Switch}"/&gt;
+        &lt;RadioButton GroupName="Test" Content="A"/&gt;</sys:String>
+    </demo:DemoPage.Snippet>
+
     <StackPanel>
         <StackPanel Orientation="Horizontal">
             <ToggleButton>
@@ -24,7 +33,7 @@
             <ToggleButton
                 Background="Red"
                 Content="ToggleButton"
-                Style="{StaticResource ButtonBase_Icon_Conent_Transparent}" />
+                Style="{StaticResource ButtonBase_Icon_Content_Transparent}" />
             <ToggleButton Style="{StaticResource ToggleButton_Icon_Layout}" />
             <ToggleButton Style="{StaticResource ToggleButton_Icon_MaxWindow}" />
             <ToggleButton Style="{StaticResource ToggleButton_Icon_Login}" />
@@ -71,4 +80,5 @@
                 GroupName="Test" />
         </StackPanel>
     </StackPanel>
+    </demo:DemoPage>
 </UserControl>

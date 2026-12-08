@@ -1,4 +1,4 @@
-﻿using System.Windows.Controls;
+using System.Windows.Controls;
 
 namespace IceTea.Wpf.Core.Demo.Views.Controls.TextBoxes
 {

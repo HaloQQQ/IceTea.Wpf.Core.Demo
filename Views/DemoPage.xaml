@@ -1,0 +1,68 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="clr-namespace:IceTea.Wpf.Core.Demo.Views">
+    <Style TargetType="{x:Type views:DemoPage}">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type views:DemoPage}">
+                    <Grid Background="{DynamicResource Theme.Window.Background}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border
+                            Padding="18,14"
+                            BorderBrush="{DynamicResource Theme.Divider.BorderBrush}"
+                            BorderThickness="0,0,0,1">
+                            <StackPanel>
+                                <TextBlock
+                                    FontSize="20"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource Theme.Text.Foreground}"
+                                    Text="{TemplateBinding Title}" />
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Foreground="{DynamicResource Theme.Text.Foreground}"
+                                    Text="{TemplateBinding Description}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <ContentPresenter
+                            Grid.Row="1"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}" />
+
+                        <Expander Grid.Row="2" Header="对应 XAML 写法">
+                            <Border
+                                Padding="12"
+                                Background="{DynamicResource Theme.Container.Background}"
+                                BorderBrush="{DynamicResource Theme.Border.BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                                <TextBox
+                                    AcceptsReturn="True"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    FontFamily="Consolas"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource Theme.Text.Foreground}"
+                                    HorizontalScrollBarVisibility="Auto"
+                                    IsReadOnly="True"
+                                    Text="{TemplateBinding Snippet}"
+                                    TextWrapping="NoWrap"
+                                    VerticalScrollBarVisibility="Auto" />
+                            </Border>
+                        </Expander>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

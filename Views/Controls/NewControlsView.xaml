@@ -1,0 +1,63 @@
+<UserControl
+    x:Class="IceTea.Wpf.Core.Demo.Views.Controls.NewControlsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <demo:DemoPage Title="新控件" Description="类库新增的全局消息浮层、取色窗口与托盘图标；托盘图标仅展示 API，不接管窗口退出行为。">
+    <demo:DemoPage.Snippet>
+        <sys:String xml:space="preserve">&lt;GlobalMessageToast Duration="2" /&gt;
+&lt;!-- AppMessage.Show("保存成功", AppMessageType.Success); --&gt;
+&lt;Button Content="打开取色窗口" Command="{Binding OpenPickColorCommand}" /&gt;
+&lt;var tray = new TrayIcon { TipText = "IceTea Demo" };
+tray.HideToTray(); // 需要时再调用，Demo 不启用 --&gt;</sys:String>
+    </demo:DemoPage.Snippet>
+
+    <StackPanel>
+        <GroupBox Header="全局消息浮层 GlobalMessageToast">
+            <StackPanel Orientation="Horizontal">
+                <Button
+                    Margin="0,0,10,0"
+                    Command="{Binding ShowInfoMessageCommand}"
+                    Content="普通提示" />
+                <Button
+                    Margin="0,0,10,0"
+                    Command="{Binding ShowSuccessMessageCommand}"
+                    Content="成功提示" />
+                <Button
+                    Margin="0,0,10,0"
+                    Command="{Binding ShowWarningMessageCommand}"
+                    Content="警告提示" />
+                <Button
+                    Margin="0,0,10,0"
+                    Command="{Binding ShowErrorMessageCommand}"
+                    Content="错误提示" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource Theme.Text.Foreground}"
+                    Text="提示条放在主窗口，任意页面都能触发；悬停会暂停倒计时。" />
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="取色窗口 PickColorWindow" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal">
+                <Button
+                    Margin="0,0,10,0"
+                    Command="{Binding OpenPickColorCommand}"
+                    Content="打开取色窗口" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource Theme.Text.Foreground}"
+                    Text="左键取色并复制 HEX，右键取消；ColorPicked 事件把颜色交回调用方。" />
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="托盘图标 TrayIcon" Margin="0,12,0,0">
+            <TextBlock
+                Foreground="{DynamicResource Theme.Text.Foreground}"
+                Text="设置 TipText 后即可用；HideToTray() 隐藏窗口到托盘，IsHideToTray=true 时关闭窗口改为隐藏。Demo 只展示用法，不实际创建托盘图标。"
+                TextWrapping="Wrap" />
+        </GroupBox>
+    </StackPanel>
+    </demo:DemoPage>
+</UserControl>

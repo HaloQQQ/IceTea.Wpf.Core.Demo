@@ -1,9 +1,19 @@
-﻿<UserControl
+<UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.ItemsControls"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:models="clr-namespace:IceTea.Wpf.Core.Demo.Models"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views">
+    <demo:DemoPage Title="集合控件" Description="Menu 的静态项与 HierarchicalDataTemplate 绑定、ContextMenu，以及两种 TreeView 图标配置。">
+    <demo:DemoPage.Snippet>
+        <sys:String xml:space="preserve">&lt;Menu ItemsSource="{Binding Menus}"&gt;
+            &lt;Menu.ItemTemplate&gt;
+                &lt;HierarchicalDataTemplate DataType="{x:Type models:MenuNode}" ItemsSource="{Binding Items}"/&gt;
+            &lt;/Menu.ItemTemplate&gt;
+        &lt;/Menu&gt;</sys:String>
+    </demo:DemoPage.Snippet>
+
     <UniformGrid Columns="2" Rows="3">
         <Menu>
             <MenuItem
@@ -103,4 +113,5 @@
             </TreeView.ItemContainerStyle>
         </TreeView>
     </UniformGrid>
+    </demo:DemoPage>
 </UserControl>

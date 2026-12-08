@@ -1,4 +1,4 @@
-﻿using IceTea.Pure.Utils;
+using IceTea.Pure.Utils;
 using Prism.Mvvm;
 
 namespace IceTea.Wpf.Core.Demo.Models
@@ -13,13 +13,18 @@ namespace IceTea.Wpf.Core.Demo.Models
 
         public string Name { get; }
 
-        public string? ParentName { get; private set; }
-
         private bool _isSelected;
         public bool IsSelected
         {
             get => _isSelected;
             set { SetProperty(ref _isSelected, value); }
+        }
+
+        private bool _isExpanded;
+        public bool IsExpanded
+        {
+            get => _isExpanded;
+            set { SetProperty(ref _isExpanded, value); }
         }
 
         public IList<ControlNode> Items { get; }
@@ -29,8 +34,6 @@ namespace IceTea.Wpf.Core.Demo.Models
             item.AssertNotNull(nameof(item));
 
             this.Items.Add(item);
-
-            item.ParentName = this.Name;
 
             return this;
         }

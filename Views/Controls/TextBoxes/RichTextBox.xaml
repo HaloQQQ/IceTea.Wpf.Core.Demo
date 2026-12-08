@@ -1,15 +1,27 @@
-﻿<UserControl
+<UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.RichTextBox"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel>
-        <RichTextBox
-            IsReadOnly="False"
-            MyAttachProperty.AttachPlaceHolderToRichTextBox="True"
-            MyAttachProperty.PlaceHolder="RichTextBox" />
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <demo:DemoPage Title="多行文本" Description="富文本框的可编辑、只读、禁用三种状态；占位符由 AttachPlaceHolderToRichTextBox 附加属性提供。">
+        <demo:DemoPage.Snippet>
+            <sys:String xml:space="preserve">&lt;RichTextBox MyAttachProperty.AttachPlaceHolderToRichTextBox="True"
+                     MyAttachProperty.PlaceHolder="RichTextBox"/&gt;
+        &lt;RichTextBox IsReadOnly="True"/&gt;
+        &lt;RichTextBox IsEnabled="False"/&gt;</sys:String>
+        </demo:DemoPage.Snippet>
 
-        <RichTextBox IsReadOnly="True" />
+        <StackPanel>
+            <RichTextBox
+                IsReadOnly="False"
+                MyAttachProperty.AttachPlaceHolderToRichTextBox="True"
+                MyAttachProperty.CornerRadius="20"
+                MyAttachProperty.PlaceHolder="RichTextBox" />
 
-        <RichTextBox IsEnabled="False" />
-    </StackPanel>
+            <RichTextBox IsReadOnly="True" />
+
+            <RichTextBox IsEnabled="False" />
+        </StackPanel>
+    </demo:DemoPage>
 </UserControl>

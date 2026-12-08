@@ -1,4 +1,4 @@
-﻿<UserControl
+<UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.Buttons.IconFontView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -7,13 +7,23 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     d:DesignHeight="450"
     d:DesignWidth="800"
-    mc:Ignorable="d">
-    <UserControl.Resources>
+    mc:Ignorable="d"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <demo:DemoPage Title="图标字体" Description="iconfont.ttf 中的字形码位一览；点击图标即复制对应的 XAML 实体编码，按钮统一套用 ButtonBase_Icon_ScaleDown_Small_HoverBlue 样式。">
+    <demo:DemoPage.Snippet>
+        <sys:String xml:space="preserve">&lt;Button Content="&amp;#xe66f;" ToolTip="#xe66f;"/&gt;
+        &lt;Button Content="&amp;#xe662;" ToolTip="#xe662;"/&gt;</sys:String>
+    </demo:DemoPage.Snippet>
+
+    <demo:DemoPage.Resources>
         <Style BasedOn="{StaticResource ButtonBase_Icon_ScaleDown_Small_HoverBlue}" TargetType="Button">
             <Setter Property="FontSize" Value="30" />
+            <Setter Property="Command" Value="{Binding CopyIconCodeCommand, RelativeSource={RelativeSource AncestorType={x:Type local:IconFontView}}}" />
+            <Setter Property="CommandParameter" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
         </Style>
-    </UserControl.Resources>
-    <UniformGrid Columns="7" Rows="16">
+    </demo:DemoPage.Resources>
+    <UniformGrid Columns="7">
         <Button Content="&#xe66f;" ToolTip="#xe66f;" />
         <Button Content="&#xe662;" ToolTip="#xe662;" />
         <Button Content="&#xe64f;" ToolTip="#xe64f;" />
@@ -26,7 +36,6 @@
         <Button Content="&#xe63e;" ToolTip="#xe63e;" />
         <Button Content="&#xe614;" ToolTip="#xe614;" />
         <Button Content="&#xe655;" ToolTip="#xe655;" />
-        <Button Content="&#xe612;" ToolTip="#xe612;" />
         <Button Content="&#xe60c;" ToolTip="#xe60c;" />
         <Button Content="&#xea79;" ToolTip="#xea79;" />
 
@@ -36,7 +45,6 @@
         <Button Content="&#xe690;" ToolTip="#xe690;" />
         <Button Content="&#xe649;" ToolTip="#xe649;" />
         <Button Content="&#xe658;" ToolTip="#xe658;" />
-        <Button Content="&#xe652;" ToolTip="#xe652;" />
 
         <Button Content="&#xec7b;" ToolTip="#xec7b;" />
         <Button Content="&#xe66e;" ToolTip="#xe66e;" />
@@ -47,7 +55,6 @@
         <Button Content="&#xe63b;" ToolTip="#xe63b;" />
 
         <Button Content="&#xe61b;" ToolTip="#xe61b;" />
-        <Button Content="&#xea6d;" ToolTip="#xea6d;" />
         <Button Content="&#xe704;" ToolTip="#xe704;" />
         <Button Content="&#xea89;" ToolTip="#xea89;" />
         <Button Content="&#xe87c;" ToolTip="#xe87c;" />
@@ -70,21 +77,14 @@
         <Button Content="&#xe608;" ToolTip="#xe608;" />
         <Button Content="&#xe682;" ToolTip="#xe682;" />
 
-        <Button Content="&#xe67d;" ToolTip="#xe67d;" />
-        <Button Content="&#xe603;" ToolTip="#xe603;" />
         <Button Content="&#xebdf;" ToolTip="#xebdf;" />
         <Button Content="&#xe627;" ToolTip="#xe627;" />
         <Button Content="&#xe669;" ToolTip="#xe669;" />
         <Button Content="&#xe6e6;" ToolTip="#xe6e6;" />
         <Button Content="&#xe62e;" ToolTip="#xe62e;" />
 
-        <Button Content="&#xe604;" ToolTip="#xe604;" />
-        <Button Content="&#xe606;" ToolTip="#xe606;" />
-        <Button Content="&#xe64e;" ToolTip="#xe64e;" />
         <Button Content="&#xe605;" ToolTip="#xe605;" />
-        <Button Content="&#xe629;" ToolTip="#xe629;" />
         <Button Content="&#xe651;" ToolTip="#xe651;" />
-        <Button Content="&#xe613;" ToolTip="#xe613;" />
 
         <Button Content="&#xe64d;" ToolTip="#xe64d;" />
         <Button Content="&#xe673;" ToolTip="#xe673;" />
@@ -92,7 +92,6 @@
         <Button Content="&#xe626;" ToolTip="#xe626;" />
         <Button Content="&#xec6f;" ToolTip="#xec6f;" />
         <Button Content="&#xe602;" ToolTip="#xe602;" />
-        <Button Content="&#xe600;" ToolTip="#xe600;" />
 
         <Button Content="&#xe601;" ToolTip="#xe601;" />
         <Button Content="&#xe73a;" ToolTip="#xe73a;" />
@@ -103,7 +102,6 @@
         <Button Content="&#xe625;" ToolTip="#xe625;" />
 
         <Button Content="&#xe60a;" ToolTip="#xe60a;" />
-        <Button Content="&#xec61;" ToolTip="#xec61;" />
         <Button Content="&#xec6b;" ToolTip="#xec6b;" />
         <Button Content="&#xeca7;" ToolTip="#xeca7;" />
         <Button Content="&#xea0f;" ToolTip="#xea0f;" />
@@ -112,7 +110,6 @@
 
         <Button Content="&#xe654;" ToolTip="#xe654;" />
         <Button Content="&#xe610;" ToolTip="#xe610;" />
-        <Button Content="&#xe6db;" ToolTip="#xe6db;" />
         <Button Content="&#xe632;" ToolTip="#xe632;" />
         <Button Content="&#xe790;" ToolTip="#xe790;" />
         <Button Content="&#xe65a;" ToolTip="#xe65a;" />
@@ -120,10 +117,8 @@
 
         <Button Content="&#xe624;" ToolTip="#xe624;" />
         <Button Content="&#xe743;" ToolTip="#xe743;" />
-        <Button Content="&#xe616;" ToolTip="#xe616;" />
         <Button Content="&#xe8be;" ToolTip="#xe8be;" />
         <Button Content="&#xe9ba;" ToolTip="#xe9ba;" />
-        <Button Content="&#xe6e9;" ToolTip="#xe6e9;" />
         <Button Content="&#xe65b;" ToolTip="#xe65b;" />
 
         <Button Content="&#xe65d;" ToolTip="#xe65d;" />
@@ -131,13 +126,10 @@
         <Button Content="&#xe65f;" ToolTip="#xe65f;" />
         <Button Content="&#xe660;" ToolTip="#xe660;" />
         <Button Content="&#xe653;" ToolTip="#xe653;" />
-        <Button Content="&#xe61a;" ToolTip="#xe61a;" />
-        <Button Content="&#xe643;" ToolTip="#xe643;" />
 
         <Button Content="&#xe98e;" ToolTip="#xe98e;" />
         <Button Content="&#xe650;" ToolTip="#xe650;" />
-        <Button Content="&#xe7a3;" ToolTip="#xe7a3;" />
         <Button Content="&#xe657;" ToolTip="#xe657;" />
-        <Button Content="&#xe63d;" ToolTip="#xe63d;" />
     </UniformGrid>
+    </demo:DemoPage>
 </UserControl>

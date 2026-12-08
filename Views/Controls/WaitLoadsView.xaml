@@ -1,18 +1,68 @@
 <UserControl
     x:Class="IceTea.Wpf.Core.Demo.Views.Controls.WaitLoadsView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:demo="clr-namespace:IceTea.Wpf.Core.Demo.Views"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <demo:DemoPage Title="等待动画" Description="九种内置等待动画，Foreground 默认取 Theme.Primary.Foreground，可单独覆写成任意颜色。">
+    <demo:DemoPage.Snippet>
+        <sys:String xml:space="preserve">&lt;ArcRotateWaitLoad Width="100" Height="100"/&gt;
+        &lt;NeedleWaitLoad Width="100" Height="100"/&gt;
+        &lt;PointWaitLoad Width="100" Height="100" Foreground="#FF0000"/&gt;
+        &lt;SpokeSpinWaitLoad Width="100" Height="100"/&gt;
+        &lt;DotsBounceWaitLoad Width="100" Height="100"/&gt;
+        &lt;ShimmerWaitLoad Width="100" Height="100"/&gt;</sys:String>
+    </demo:DemoPage.Snippet>
+
     <UniformGrid Columns="3">
-        <ArcRotateWaitLoad Width="150" Height="150" />
-
-        <NeedleWaitLoad Width="150" Height="150" />
-
-        <PointHorizonLineWaitLoad Width="150" Height="150" />
-
-        <PointWaitLoad Width="150" Height="150" />
-
-        <SquareFlipWaitLoad Width="150" Height="150" />
-
-        <VerticalLineWaitLoad Width="150" Height="150" />
+        <GroupBox Header="旋转与摆动">
+            <UniformGrid Columns="3">
+            <StackPanel>
+                <ArcRotateWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="ArcRotateWaitLoad" />
+            </StackPanel>
+            <StackPanel>
+                <NeedleWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="NeedleWaitLoad" />
+            </StackPanel>
+            <StackPanel>
+                <SpokeSpinWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="SpokeSpinWaitLoad" />
+            </StackPanel>
+            </UniformGrid>
+        </GroupBox>
+        <GroupBox Header="跳动与弹动">
+            <UniformGrid Columns="3">
+            <StackPanel>
+                <PointWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="PointWaitLoad" />
+            </StackPanel>
+            <StackPanel>
+                <PointHorizonLineWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="PointHorizonLineWaitLoad" />
+            </StackPanel>
+            <StackPanel>
+                <DotsBounceWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="DotsBounceWaitLoad" />
+            </StackPanel>
+            </UniformGrid>
+        </GroupBox>
+        <GroupBox Header="条形与渐变">
+            <UniformGrid Columns="3">
+            <StackPanel>
+                <VerticalLineWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="VerticalLineWaitLoad" />
+            </StackPanel>
+            <StackPanel>
+                <SquareFlipWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="SquareFlipWaitLoad" />
+            </StackPanel>
+            <StackPanel>
+                <ShimmerWaitLoad Width="100" Height="100" />
+                <TextBlock HorizontalAlignment="Center" Text="ShimmerWaitLoad" />
+            </StackPanel>
+            </UniformGrid>
+        </GroupBox>
     </UniformGrid>
+    </demo:DemoPage>
 </UserControl>
